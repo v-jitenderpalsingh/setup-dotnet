@@ -44163,7 +44163,7 @@ class DotnetInstallScript {
         }
     }
     setupScriptBash() {
-        (0,external_fs_namespaceObject.chmodSync)(this.escapedScript, '777');
+        (0,external_fs_namespaceObject.chmodSync)(this.escapedScript, '755');
     }
     async getScriptPath() {
         if (utils_IS_WINDOWS) {
