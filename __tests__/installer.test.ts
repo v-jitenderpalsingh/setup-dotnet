@@ -200,6 +200,18 @@ describe('installer tests', () => {
         expect(installedVersion).toBe(inputVersion);
       });
 
+      it('sets installer permissions to 755 on non-Windows platforms', () => {
+        if (IS_WINDOWS) return;
+
+        chmodSyncSpy.mockClear();
+        new installer.DotnetInstallScript();
+
+        expect(chmodSyncSpy).toHaveBeenCalledWith(
+          expect.stringContaining('install-dotnet.sh'),
+          '755'
+        );
+      });
+
       it(`should supply 'version' argument to the installation script if supplied version is in A.B.C syntax`, async () => {
         const inputVersion = '10.0.101';
         const inputQuality = '';

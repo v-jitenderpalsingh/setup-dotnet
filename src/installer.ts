@@ -312,7 +312,7 @@ export class DotnetInstallScript {
   }
 
   private setupScriptBash() {
-    chmodSync(this.escapedScript, '777');
+    chmodSync(this.escapedScript, '755');
   }
 
   private async getScriptPath() {
