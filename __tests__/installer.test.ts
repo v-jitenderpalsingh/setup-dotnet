@@ -118,6 +118,7 @@ const hc = await import('@actions/http-client');
 const fs = await import('fs');
 const installer = await import('../src/installer.js');
 const {IS_WINDOWS} = await import('../src/utils.js');
+const itOnPosix = IS_WINDOWS ? it.skip : it;
 
 describe('installer tests', () => {
   const env = process.env;
@@ -200,17 +201,18 @@ describe('installer tests', () => {
         expect(installedVersion).toBe(inputVersion);
       });
 
-      it('sets installer permissions to 755 on non-Windows platforms', () => {
-        if (IS_WINDOWS) return;
+      itOnPosix(
+        'sets installer permissions to 755 on non-Windows platforms',
+        () => {
+          chmodSyncSpy.mockClear();
+          new installer.DotnetInstallScript();
 
-        chmodSyncSpy.mockClear();
-        new installer.DotnetInstallScript();
-
-        expect(chmodSyncSpy).toHaveBeenCalledWith(
-          expect.stringContaining('install-dotnet.sh'),
-          '755'
-        );
-      });
+          expect(chmodSyncSpy).toHaveBeenCalledWith(
+            expect.stringContaining('install-dotnet.sh'),
+            '755'
+          );
+        }
+      );
 
       it(`should supply 'version' argument to the installation script if supplied version is in A.B.C syntax`, async () => {
         const inputVersion = '10.0.101';
@@ -879,8 +881,6 @@ describe('installer tests', () => {
 
         expect(getExecOutputSpy).toHaveBeenCalledTimes(2);
       });
-
-      const itOnPosix = IS_WINDOWS ? it.skip : it;
 
       itOnPosix(
         'installs online when the dotnet muxer is not executable',
