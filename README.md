@@ -54,6 +54,8 @@ steps:
 - run: dotnet build <my project>
 ```
 
+> **Note:** On Linux and macOS, `setup-dotnet` gives write permission for its `install-dotnet.sh` script only to the file owner; other users can still read and run it. A workflow that runs as a different user and tries to modify the script may get a permission error. Modifying the action’s installer script from a workflow is not supported.
+
 ## Installing additional runtimes
 
 The `dotnet-runtime` input allows you to install .NET runtimes separately from SDKs. This is useful for multi-targeting scenarios where you need one SDK version but multiple runtime versions.
