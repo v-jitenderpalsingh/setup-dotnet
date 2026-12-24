@@ -204,7 +204,6 @@ describe('installer tests', () => {
       itOnPosix(
         'sets installer permissions to 755 on non-Windows platforms',
         () => {
-          chmodSyncSpy.mockClear();
           new installer.DotnetInstallScript();
 
           expect(chmodSyncSpy).toHaveBeenCalledWith(
